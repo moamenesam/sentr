@@ -44,6 +44,7 @@ input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 }
 .brand-text{flex:1;min-width:0}
 .brand-name{font-weight:700;font-size:16px;line-height:1.25;cursor:pointer;display:inline-block}
+#renameinput{font-family:inherit;font-weight:700;font-size:16px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:1px 7px;width:158px;outline:none}
 .brand-sub{font-size:12px;opacity:.78;line-height:1.3}
 .month-chip{
   border:1px solid rgba(255,255,255,.32);border-radius:999px;
@@ -793,9 +794,17 @@ document.addEventListener('click',function(e){
   var a;
 
   if(el.getAttribute('data-rename')!==null){
-    var cur=DB.centre;
-    var nn=window.prompt('اسم السنتر',cur);
-    if(nn&&nn.trim()){DB.centre=nn.trim();save();render();}
+    var host=document.getElementById('appbar-name');
+    if(host.querySelector('input'))return;
+    host.innerHTML='<input id="renameinput" value="'+DB.centre.replace(/"/g,'&quot;')+'">';
+    var inp=document.getElementById('renameinput');
+    inp.focus();inp.select();
+    inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();inp.blur()}});
+    inp.addEventListener('blur',function(){
+      var v=(inp.value||'').trim();
+      if(v){DB.centre=v;save();}
+      render();
+    });
     return;
   }
   if((a=el.getAttribute('data-v'))!==null){go(a);return}
